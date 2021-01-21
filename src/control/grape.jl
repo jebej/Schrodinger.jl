@@ -15,6 +15,30 @@ struct GrapeResult{D,T<:AbstractMatrix,P<:MultivariateOptimizationResults}
     optim_res::P
 end
 
+function show(io::IO, ::MIME"text/plain", res::GrapeResult)
+    println(io, "## GRAPE Result:\n")
+    println(io, "Objective Error: $(1-res.ff)")
+    println(io, "PSU Error: $(1 - abs(inner(res.Ut,res.Uf))/prod(dims(res.Ut)))")
+    println(io, "Gate Fidelity: $(gate_fidelity(res.Ut,res.Uf))\n")
+    println(io, "# Target Operator: ")
+    show(io, MIME"text/plain"(), round(res.Ut,sigdigits=3))
+    println(io)
+    # factor out global phase for printing for easier visual comparison with target
+    idx = findfirst(!=(0), res.Ut.data)
+    gphase = res.Ut[idx]/res.Uf[idx]
+    println(io, "# Optimized Operator: ")
+    show(io, MIME"text/plain"(), round(res.Uf*gphase,sigdigits=3))
+    println(io," * exp(-im*$(round(angle(gphase),sigdigits=3)))\n")
+    println(io, "# Initial Controls:")
+    print_array(IOContext(io,:compact=>true), round.(transpose(res.ui),sigdigits=3))
+    println(io,"\n")
+    println(io, "# Optimized Controls:")
+    print_array(IOContext(io,:compact=>true), round.(transpose(res.uf),sigdigits=3))
+    println(io,"\n")
+    println(io, "# Optimization Details:")
+    show(io, MIME"text/plain"(), res.optim_res)
+end
+
 grape(O::ObjectiveFunction,ui::Array,opt::Options) = grape(O,ui,ConjugateGradient(),opt)
 
 grape(O::ObjectiveFunction,P::PenaltyFunction,ui::Array,opt::Options) = grape(O,P,ui,ConjugateGradient(),opt)
