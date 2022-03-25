@@ -151,3 +151,22 @@ function stepfun(t::Real,p::Vector,u::Vector)
     to = p[2] # time offset (to make the time start at 0, e.g. if tspan=(-2,3), to=2)
     return u[round(Int,1+(length(u)-1)*(t+to)/tg)]
 end
+
+function cosinestep(t::Real,p::Vector)
+    # Cosine-stepped pulse starting at t=0
+    st = p[1] # step time length
+    tg = p[2] # total time
+    ω  = p[3] # angular freq
+    ϕ  = p[4] # phase
+    A  = p[5] # amplitude
+    if 0 < t < st
+        x = sinpi(t/2st)
+    elseif st < t < (tg-st)
+        x = 1.0
+    elseif (tg-st) < t < tg
+        x = sinpi((t-tg+2st)/2st)
+    else
+        x = 0.0
+    end
+    return x*A*cos(ω*t+ϕ)
+end
