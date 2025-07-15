@@ -74,12 +74,17 @@ end
 end
 
 @testset "Promotion" begin
+    @test [dense(basis(2,1)), basis(2,0)] isa Vector{Ket{Vector{Float64},1}}
+    @test [coherent(5,0.25+0.1im), basis(2,0)] isa Vector{Ket{Vector{ComplexF64},1}}
     @test [σy', σx'] isa Vector{Operator{SparseMatrixCSC{ComplexF64,Int},1}}
     @test [σy', transpose(σy')] isa Vector{Operator{SparseMatrixCSC{ComplexF64,Int},1}}
     @test [sqrt(σx), sqrt(σx)'] isa Vector{Operator{Matrix{ComplexF64},1}}
     @test [sqrt(σx)', sqrt(σx)'] isa Vector{Operator{Adjoint{ComplexF64,Matrix{ComplexF64}},1}}
     @test [sqrt(σx), σx'] isa Vector{Operator{Matrix{ComplexF64},1}}
     @test [sqrt(σx'), σy] isa Vector{Operator{Matrix{ComplexF64},1}}
+    # mixing types
+    @test [basis(2,0), coherent(5,0.25+0.1im)'] isa Vector{Schrodinger.QuVector}
+    @test [sqrt(σx'), basis(2,0)] isa Vector{Schrodinger.QuObject}
 end
 
 @testset "Display" begin
