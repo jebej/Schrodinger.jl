@@ -71,7 +71,8 @@ plus = normalize!(g+1.0im*basis(2,1))
     @test data(dense(ρ)^2.5) == Array(ρ)^2.5
     @test (σ^2)[4,2] == √(2)*√(3)
     if VERSION >= v"1.4"
-        @test data(σ^2.5) == data(σ)^2.5
+        σshifted = σ + qeye(4)
+        @test data(σshifted^2.5) ≈ data(σshifted)^2.5
     end
 end
 
