@@ -1,7 +1,9 @@
+.DS_Store
 *.jl.cov
 *.jl.*.cov
 *.jl.mem
 .codecov.yml
+Manifest.toml
 /deps/deps.jl
 /docs/build
 /docs/site
@@ -10,4 +12,4 @@
 /docs/test.md
 /examples
 /benchmark
-Manifest.toml
+/temp
