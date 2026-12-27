@@ -12,7 +12,7 @@ function mle_state_tomo(M,A)
     d^2 == d² || throw(ArgumentError("invalid number of columns in model matrix!"))
     # create function with autodiff
     t0 = [(k=(i-2d)÷d+1; k*(2d-k)+1 == i ? 1/√d : 0.0) for i=1:d^2]
-    f = OnceDifferentiable(t -> loglikelihood_statetomo(t,M,A), t0; autodiff = :forward)
+    f = OnceDifferentiable(t -> loglikelihood_statetomo(t,M,A), t0; autodiff = AutoForwardDiff())
     # optimize parameters such that norm(t) == 1 to keep trace == 1
     return optimize(f, t0, ConjugateGradient(manifold=Optim.Sphere()), Optim.Options())
 end
