@@ -38,7 +38,9 @@ promote_rule(::Type{Matrix{T1}},::Type{<:AllAbstractSparseMatrix{T2}}) where {T1
 promote_rule(::Type{Matrix{T1}},::Type{<:MatrixWrapper{T2,<:Matrix{T2}}}) where {T1,T2} = Matrix{promote_type(T1,T2)}
 promote_rule(::Type{<:MatrixWrapper{T1,<:Matrix{T1}}},::Type{Matrix{T2}}) where {T1,T2} = Matrix{promote_type(T1,T2)}
 
-promote_rule(::Type{SparseVector{T1,S1}},::Type{SparseVector{T2,S2}}) where {T1,T2,S1,S2} = SparseVector{promote_type(T1,T2),promote_type(S1,S2)}
+@static if VERSION.major == 1 && VERSION.minor < 15
+    promote_rule(::Type{SparseVector{T1,S1}},::Type{SparseVector{T2,S2}}) where {T1,T2,S1,S2} = SparseVector{promote_type(T1,T2),promote_type(S1,S2)}
+end
 
 promote_rule(::Type{Vector{T1}},::Type{SparseVector{T2,S2}}) where {T1,T2,S2} = Vector{promote_type(T1,T2)}
 promote_rule(::Type{SparseVector{T1,S1}},::Type{Vector{T2}}) where {T1,T2,S1} = Vector{promote_type(T1,T2)}
