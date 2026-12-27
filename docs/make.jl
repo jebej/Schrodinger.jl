@@ -1,15 +1,17 @@
-using Documenter, Schrodinger, SparseArrays, PyPlot
+using Documenter, DocumenterCodeBlocks, Schrodinger, LinearAlgebra, SparseArrays, PyPlot
 
-DocMeta.setdocmeta!(Schrodinger, :DocTestSetup, :(using Schrodinger, LinearAlgebra, SparseArrays); recursive=true)
+DocMeta.setdocmeta!(Schrodinger, :DocTestSetup, :(using Schrodinger, LinearAlgebra, SparseArrays); recursive = true)
 
 makedocs(
     sitename = "Schrodinger.jl",
-    authors = "Jérémy Béjanin.",
+    authors = "Jérémy Béjanin",
     modules = [Schrodinger],
-    format = Documenter.HTML(prettyurls = false),
+    format = Documenter.HTML(edit_link = "master"),
     linkcheck = true,
-    clean = false,
-    warnonly = true,
+    warnonly = [:missing_docs, :cross_references, :linkcheck, :doctest],
+    plugins = [
+        CodeBlocks(),
+    ],
     pages = [
         "Home" => "index.md",
         "Manual" => [
@@ -28,12 +30,10 @@ makedocs(
             "api/operators.md",
             "api/functions.md",
         ],
-    ]
+    ],
 )
 
 deploydocs(
     repo = "github.com/jebej/Schrodinger.jl.git",
-    target = "build",
-    deps = nothing,
-    make = nothing,
+    devbranch = "master",
 )
